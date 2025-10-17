@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="hi" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2e7d32">
+    <title>Kisan Connect - किसान कनेक्ट</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <select id="languageSelect">
+            <option value="hi">हिंदी</option>
+            <option value="en">English</option>
+            <option value="ta">தமிழ்</option>
+            <option value="te">తెలుగు</option>
+            <option value="bn">বাংলা</option>
+        </select>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+  <div class="logo-container">
+    <img src="images/logo.jpeg" alt="Kisan Connect Logo" class="logo-icon">
+    <span class="logo-text" data-lang="app_name">Kisan Connect</span>
+  </div>
+</div>
+
+            <div class="nav-menu">
+                <a href="#home" class="nav-link" data-lang="nav_home">Home</a>
+                <a href="#marketplace" class="nav-link" data-lang="nav_marketplace">Marketplace</a>
+                <a href="#farmers" class="nav-link" data-lang="nav_farmers">Farmers</a>
+                <a href="#how-it-works" class="nav-link" data-lang="nav_how_it_works">How It Works</a>
+                <button class="btn-login" id="loginBtn" data-lang="btn_login">Login</button>
+                <button class="btn-signup" id="signupBtn" data-lang="btn_signup">Sign Up</button>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span>🌱 Direct from Farmers | No Middlemen</span>
+            </div>
+            
+            <h1 data-lang="hero_title">Direct from Indian Farms to Your Doorstep</h1>
+            <p data-lang="hero_subtitle">Eliminating middlemen, empowering farmers, delivering freshness. Get farm-fresh produce at 20-40% better prices.</p>
+            
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">10,000+</span>
+                    <span data-lang="stat_farmers">Farmers Connected</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">50,000+</span>
+                    <span data-lang="stat_transactions">Transactions</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">100+</span>
+                    <span data-lang="stat_cities">Cities Served</span>
+                </div>
+            </div>
+            
+            <div class="hero-buttons">
+                <button class="btn-primary" id="buyProduce" data-lang="btn_buy_produce">
+                    <i class="fas fa-shopping-cart"></i> Buy Fresh Produce
+                </button>
+                <button class="btn-secondary" id="sellProduce" data-lang="btn_sell_produce">
+                    <i class="fas fa-seedling"></i> Sell Your Produce
+                </button>
+            </div>
+            
+            <!-- Trust Badges -->
+            <div class="trust-badges">
+                <div class="badge">✅ Verified Farmers</div>
+                <div class="badge">🚚 Fresh Delivery</div>
+                <div class="badge">💳 Secure Payments</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 data-lang="features_title">Why Choose Kisan Connect?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-rupee-sign"></i>
+                    <h3 data-lang="feature_better_prices">Better Prices for Farmers</h3>
+                    <p data-lang="feature_better_prices_desc">Get 20-40% higher prices by eliminating middlemen</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3 data-lang="feature_fresh_produce">Fresh & Local</h3>
+                    <p data-lang="feature_fresh_produce_desc">Farm-fresh produce delivered directly from nearby farms</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3 data-lang="feature_verified">Verified Farmers</h3>
+                    <p data-lang="feature_verified_desc">All farmers are verified with proper documentation</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3 data-lang="feature_digital">Digital & Accessible</h3>
+                    <p data-lang="feature_digital_desc">Works on basic smartphones and feature phones via SMS</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marketplace Section -->
+    <section id="marketplace" class="marketplace">
+        <div class="container">
+            <h2 data-lang="marketplace_title">Fresh Produce Marketplace</h2>
+            
+            <!-- Advanced Search -->
+            <div class="search-container">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search for products, farmers..." data-lang="search_placeholder">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <div class="filters">
+                    <select id="categoryFilter">
+                        <option value="" data-lang="filter_all_categories">All Categories</option>
+                    </select>
+                    
+                    <select id="stateFilter">
+                        <option value="" data-lang="filter_all_states">All States</option>
+                        <option value="up">Uttar Pradesh</option>
+                        <option value="mh">Maharashtra</option>
+                        <option value="pb">Punjab</option>
+                        <option value="tn">Tamil Nadu</option>
+                        <option value="ka">Karnataka</option>
+                    </select>
+                    
+                    <select id="certificationFilter">
+                        <option value="" data-lang="filter_all_certifications">All Certifications</option>
+                        <option value="organic" data-lang="cert_organic">Organic</option>
+                        <option value="natural" data-lang="cert_natural">Natural Farming</option>
+                        <option value="pesticide_free" data-lang="cert_pesticide_free">Pesticide Free</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="productsGrid" class="products-grid">
+                <!-- Products loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SMS Integration Section -->
+    <section class="sms-integration">
+        <div class="container">
+            <div class="sms-content">
+                <div class="sms-info">
+                    <h2 data-lang="sms_title">No Smartphone? No Problem!</h2>
+                    <p data-lang="sms_description">Access our marketplace via SMS on your feature phone</p>
+                    <div class="sms-features">
+                        <div class="sms-feature">
+                            <i class="fas fa-sms"></i>
+                            <span data-lang="sms_feature_list">List products via SMS</span>
+                        </div>
+                        <div class="sms-feature">
+                            <i class="fas fa-search"></i>
+                            <span data-lang="sms_feature_search">Search and browse</span>
+                        </div>
+                        <div class="sms-feature">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span data-lang="sms_feature_order">Place orders</span>
+                        </div>
+                    </div>
+                    <div class="sms-demo">
+                        <p data-lang="sms_demo_text">Try it now! Send: <strong>LIST POTATO 100KG 20/KG</strong> to +91-XXXXXX</p>
+                    </div>
+                </div>
+                <div class="sms-visual">
+                    <div class="feature-phone">
+                        <div class="phone-screen">
+                            <div class="sms-message received">
+                                <p>Welcome to Kisan Connect! Send HELP for options</p>
+                            </div>
+                            <div class="sms-message sent">
+                                <p>LIST TOMATO 50KG 30/KG</p>
+                            </div>
+                            <div class="sms-message received">
+                                <p>Product listed! Buyers can now see your tomatoes</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-lang="map_title">🌾 Find Farmers Near You</h2>
+                <p class="section-subtitle" data-lang="map_description">Discover local farmers and their fresh produce in your area</p>
+            </div>
+            
+            <!-- Map Stats -->
+            <div class="map-stats">
+                <div class="stat-card">
+                    <i class="fas fa-tractor"></i>
+                    <div>
+                        <span class="stat-number">1,247</span>
+                        <span>Active Farmers</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <span class="stat-number">89</span>
+                        <span>Cities Covered</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-shipping-fast"></i>
+                    <div>
+                        <span class="stat-number">50km</span>
+                        <span>Delivery Radius</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map Controls -->
+            <div class="map-controls-card">
+                <h3>🔍 Find Local Farmers</h3>
+                <div class="controls-grid">
+                    <button class="control-btn primary" onclick="kisanMap.getUserLocation()">
+                        <i class="fas fa-location-arrow"></i>
+                        <span>Use My Location</span>
+                    </button>
+                    <button class="control-btn secondary" onclick="kisanMap.searchFarmersNearby(20)">
+                        <i class="fas fa-search"></i>
+                        <span>Find Nearby</span>
+                    </button>
+                    <div class="filter-group">
+                        <i class="fas fa-filter"></i>
+                        <select onchange="kisanMap.filterByProduct(this.value)" class="styled-select">
+                            <option value="">All Products</option>
+                            <option value="vegetables">🥦 Vegetables</option>
+                            <option value="fruits">🍎 Fruits</option>
+                            <option value="grains">🌾 Grains</option>
+                            <option value="spices">🌶️ Spices</option>
+                            <option value="dairy">🥛 Dairy</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Map Container -->
+            <div class="map-wrapper">
+                <div id="map" class="map-container"></div>
+            </div>
+            
+            <!-- Map Features -->
+            <div class="map-features">
+                <div class="feature">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Real-time farmer locations</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Product availability status</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Direct contact options</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Delivery zone information</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 data-lang="login_title">Login to Kisan Connect</h2>
+            <form id="loginForm">
+                <input type="text" name="mobile" placeholder="Mobile Number" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit" class="btn-primary" data-lang="btn_login">Login</button>
+            </form>
+            <div class="auth-options">
+                <button class="btn-sms" data-lang="btn_login_sms">
+                    <i class="fas fa-sms"></i> Login via SMS
+                </button>
+            </div>
+            <p data-lang="login_no_account">Don't have an account? <a href="#" id="switchToSignup">Sign up</a></p>
+        </div>
+    </div>
+
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 data-lang="signup_title">Join Kisan Connect</h2>
+            <form id="signupForm">
+                <input type="text" name="name" placeholder="Full Name" required>
+                <input type="text" name="mobile" placeholder="Mobile Number" required>
+                <input type="email" name="email" placeholder="Email (Optional)">
+                <select id="userType" name="user_type" required>
+                    <option value="" data-lang="select_account_type">Select Account Type</option>
+                    <option value="farmer" data-lang="account_farmer">I am a Farmer</option>
+                    <option value="buyer" data-lang="account_buyer">I am a Buyer</option>
+                </select>
+                <div id="farmerFields" class="hidden">
+                    <input type="text" name="farm_name" placeholder="Farm Name">
+                    <input type="text" name="village_town" placeholder="Village/Town">
+                    <input type="text" name="district" placeholder="District">
+                    <select id="stateSelect" name="state">
+                        <option value="" data-lang="select_state">Select State</option>
+                        <option value="up">Uttar Pradesh</option>
+                        <option value="mh">Maharashtra</option>
+                        <option value="pb">Punjab</option>
+                        <option value="tn">Tamil Nadu</option>
+                        <option value="ka">Karnataka</option>
+                    </select>
+                    <input type="text" name="pincode" placeholder="Pincode">
+                    <input type="number" name="land_area" placeholder="Land Area (acres)" step="0.1">
+                    <select id="farmingType" name="farming_type">
+                        <option value="traditional" data-lang="farming_traditional">Traditional</option>
+                        <option value="organic" data-lang="farming_organic">Organic</option>
+                        <option value="natural" data-lang="farming_natural">Natural Farming</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary" data-lang="btn_signup">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/map.js"></script>
+</body>
+</html>
